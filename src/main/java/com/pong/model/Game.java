@@ -11,15 +11,16 @@ public final class Game {
     private final Paddle rightPaddle;
 
     public Game() {
-        leftPaddle = new Paddle(new Vec2(PADDLE_MARGIN_X, PADDLE_MARGIN_Y));
+        leftPaddle = new Paddle(new Vec2(PADDLE_MARGIN_X, PADDLE_START_Y));
         rightPaddle = new Paddle(new Vec2(COURT_WIDTH - PADDLE_MARGIN_X - PADDLE_WIDTH,
-                                                  PADDLE_MARGIN_Y));
-
+                PADDLE_START_Y));
         var center = new Vec2((COURT_WIDTH - BALL_SIZE) / 2.0,
                               (COURT_HEIGHT - BALL_SIZE) / 2.0);
         ball = new Ball(center, INITIAL_BALL_VELOCITY);
     }
-
+    /// Avanza la posición según la velocidad actual.
+    ///
+    /// @param deltaSeconds segundos transcurridos desde la actualización anterior
     public void update(double deltaSeconds) {
         ball.update(deltaSeconds);
         bounceOffWalls();
@@ -35,7 +36,7 @@ public final class Game {
         }
     }
 
-    public Ball ball() { return ball; }
-    public Paddle leftPaddle() { return leftPaddle; }
-    public Paddle rightPaddle() { return rightPaddle; }
+    public ReadonlyModel ball()         { return ball; }
+    public ReadonlyModel leftPaddle()   { return leftPaddle; }
+    public ReadonlyModel rightPaddle()  { return rightPaddle; }
 }

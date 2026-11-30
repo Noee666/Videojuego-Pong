@@ -5,7 +5,7 @@ import java.util.Objects;
 ///
 /// La posición y velocidad de la bola se calcula de forma separada\
 /// y es indiferente a los elementos gráficos mostrados en pantalla
-public final class Ball {
+public final class Ball implements ReadonlyModel {
 
     private Vec2 position;
     private Vec2 velocity;
@@ -17,25 +17,23 @@ public final class Ball {
         this.position = Objects.requireNonNull(position, "position must not be null");
         this.velocity = Objects.requireNonNull(velocity, "velocity must not be null");
     }
-    /// Calcula la posición de la bola en cada frame.
+    /// Calcula la posición de la bola en cada intervalo.
     ///
-    /// La firma de esta función coincide con {@link java.util.function.DoubleConsumer#accept(double)}\
-    /// lo que permite usar la referencia a esta función `ball::update`\
-    /// como argumento en {@link com.pong.game.GameLoop#GameLoop}
-    ///
-    /// @param deltaSeconds segundos transcurridos entre el frame anterior y el actual
-    public void update(double deltaSeconds) {
+    /// @param deltaSeconds intervalo de tiempo en segundos
+    void update(double deltaSeconds) {
         position = position.plus(velocity.times(deltaSeconds));
     }
     /// Revierte la dirección en la que se mueve la bola en el eje x
-    public void reverseX() {
+    void reverseX() {
         velocity = new Vec2(-velocity.x(), velocity.y());
     }
     /// Revierte la dirección en la que se mueve la bola en el eje y
-    public void reverseY() {
+    void reverseY() {
         velocity = new Vec2(velocity.x(), -velocity.y());
     }
     // --- Getters ---
+    @Override
     public Vec2 position() { return position; }
+    @Override
     public Vec2 velocity() { return velocity; }
 }
