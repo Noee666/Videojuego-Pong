@@ -2,29 +2,25 @@ package com.pong.game;
 
 import java.util.function.DoubleConsumer;
 import javax.swing.Timer;
-/// Representa el flujo de actualización de los eventos mostrados en pantalla.
+/// Bucle de juego que invoca una actualización y un redibujado unas 60 veces por segundo.
 ///
-/// Define un bucle pre-configurado y adaptado para juegos que una vez iniciado {@link GameLoop#start()} repite\
-/// indefinidamente un `ActionEvent` cada {@value FRAME_DELAY_MS} ms hasta que lo llamen para detenerse {@link GameLoop#stop()}.\
-/// Mide los intervalos de tiempo entre evento y evento y se los entrega a una función externa\
-/// con la misma firma que {@link DoubleConsumer#accept(double)} finalmente ejecuta un\
-/// `Runnable` que actualiza los elementos en pantalla.
-///
-/// Esta clase es totalmente independiente de la aplicación que la implementa.
+/// Ambas operaciones se ejecutan en el Event Dispatch Thread, por lo que pueden
+/// modificar y leer el estado del juego sin sincronización.
 public final class GameLoop {
-    /// Frecuencia con la que se repite el evento del bucle en milisegundos: {@value} ms.
+    /// Intervalo entre cada evento del `GameLoop` en milisegundos: {@value} ms.
     private static final int FRAME_DELAY_MS = 1000 / 60;
     /// Cantidad de nanosegundos en un segundo: {@value} ns.
     private static final double NANOS_PER_SECOND = 1_000_000_000.0;
-    /// Tolerancia maxima de espera entre evento y evento en segundos: {@value} s.
+    /// Valor máximo de `delta` en segundos: {@value} s.
     private static final double MAX_DELTA_SECONDS = 0.05;
 
     private final Timer timer;
     private long lastTick;
-    /// Crea una instancia de GameLoop
+    /// Crea un bucle detenido; se inicia con [#start()].
     ///
-    /// @param update función que recibe el intervalo de tiempo entre eventos.
-    /// @param render operación externa encargada de actualizar la pantalla.
+    /// @param update recibe los segundos transcurridos desde la llamada anterior,
+    ///               limitados a {@value #MAX_DELTA_SECONDS} s
+    /// @param render redibuja la pantalla después de cada actualización
     public GameLoop(DoubleConsumer update, Runnable render) {
         timer = new Timer(FRAME_DELAY_MS, event ->{
             long now = System.nanoTime();
