@@ -12,7 +12,7 @@ import javax.swing.SwingUtilities;
 public final class Main {
     /// Prohíbe crear una instancia de esta clase
     private Main() { }
-    /// Ejecuta `javax.swing` en Event Dispatch Thread (hilo EDT)
+    /// Programa la creación de la ventana en Event Dispatch Thread (hilo EDT)
     public static void main(String[] args) {
         SwingUtilities.invokeLater(Main::createWindow);
     }
@@ -23,10 +23,10 @@ public final class Main {
         var panel = new GamePanel(game);
         // --- Configuración del JFrame ---
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.add(panel);
-        frame.pack();
         frame.setResizable(false);
         frame.setLocationRelativeTo(null);
+        frame.add(panel);
+        frame.pack();
         frame.setVisible(true);
 
         new GameLoop(game::update, panel::repaint).start();
