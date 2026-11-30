@@ -24,9 +24,9 @@ public final class Main {
         // --- Configuración del JFrame ---
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
-        frame.setLocationRelativeTo(null);
         frame.add(panel);
         frame.pack();
+        frame.setLocationRelativeTo(null);
         frame.setVisible(true);
 
         new GameLoop(game::update, panel::repaint).start();
