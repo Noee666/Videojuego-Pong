@@ -6,7 +6,7 @@ package com.pong.model;
 /// @param x desplazamiento horizontal
 /// @param y desplazamiento vertical
 public record Vec2(double x, double y) {
-    /// Suma los atributos de `this` con los de otro vector \
+    /// Suma los atributos de `this` con los de otro vector
     /// del mismo tipo para crear otra instancia de `Vec2`
     ///
     /// @param other vector a sumar
