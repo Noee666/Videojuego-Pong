@@ -9,7 +9,7 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.util.Objects;
 import javax.swing.JPanel;
-import static com.pong.model.Measures.*;
+import static com.pong.model.Parameters.*;
 /// Dibuja el estado actual de un {@link Game}
 public final class GamePanel extends JPanel {
     // --- Middle Line ---
