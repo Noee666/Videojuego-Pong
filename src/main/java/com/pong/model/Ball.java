@@ -3,7 +3,7 @@ package com.pong.model;
 import java.util.Objects;
 /// Representa una bola que puede cambiar de posición constantemente.
 ///
-/// La posición y velocidad de la bola se calcula de forma separada\
+/// La posición y velocidad de la bola se calcula de forma separada
 /// y es indiferente a los elementos gráficos mostrados en pantalla
 public final class Ball implements ReadonlyModel {
 
@@ -34,6 +34,5 @@ public final class Ball implements ReadonlyModel {
     // --- Getters ---
     @Override
     public Vec2 position() { return position; }
-    @Override
-    public Vec2 velocity() { return velocity; }
+
 }
